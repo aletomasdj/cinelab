@@ -1,0 +1,36 @@
+erDiagram
+    CLIENTE_PRODUCTORA ||--o{ EQUIPO_AUDIOVISUAL : "arrienda (1:N)"
+    EQUIPO_AUDIOVISUAL ||--o| CAMARA_CINE : "es"
+    EQUIPO_AUDIOVISUAL ||--o| MICROFONO_PROFESIONAL : "es"
+    EQUIPO_AUDIOVISUAL ||--o| PANEL_ILUMINACION : "es"
+    CLIENTE_PRODUCTORA {
+        int id_cliente PK
+        varchar rut_cliente UK
+        varchar nombre_razon_social
+        char telefono_contacto
+    }
+    EQUIPO_AUDIOVISUAL {
+        varchar codigo_equipo PK
+        enum tipo_equipo
+        varchar marca
+        varchar modelo
+        int dias_arriendo
+        int valor_base_diario
+        enum estado
+        int id_cliente FK
+    }
+    CAMARA_CINE {
+        varchar codigo_equipo PK, FK
+        enum resolucion_grabacion
+        boolean incluye_lente_kit
+    }
+    MICROFONO_PROFESIONAL {
+        varchar codigo_equipo PK, FK
+        enum patron_polar
+        enum tipo_conexion
+    }
+    PANEL_ILUMINACION {
+        varchar codigo_equipo PK, FK
+        int potencia_watts
+        enum temperatura_color
+    }

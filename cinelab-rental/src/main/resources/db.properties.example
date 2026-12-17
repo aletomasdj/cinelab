@@ -1,0 +1,5 @@
+# Copie este archivo como db.properties (mismo directorio) y complete sus credenciales.
+# db.properties esta en .gitignore y NO se sube al repositorio.
+db.url=jdbc:mysql://localhost:3306/cinelab_rental?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago
+db.user=root
+db.password=su_clave_aqui

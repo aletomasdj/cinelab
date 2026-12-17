@@ -1,0 +1,23 @@
+# Maven / compilados
+target/
+*.class
+*.jar
+*.war
+dependency-reduced-pom.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Configuracion local con credenciales (usar db.properties.example como plantilla)
+src/main/resources/db.properties

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.cinelab.controller.FormularioEquipoController" spacing="14" styleClass="root-pane"
+      prefWidth="560">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Nuevo equipo" styleClass="titulo-form"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo de equipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Codigo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="EQ-CAM-104" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Dias de arriendo (1-30)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDias" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Valor base diario" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtValor" promptText="5000 a 250000" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Cliente" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <HBox spacing="8" GridPane.rowIndex="7" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnNuevoCliente" text="+ Cliente" onAction="#onNuevoCliente"/>
+        </HBox>
+    </GridPane>
+
+    <!-- Campos propios de cada subclase: solo se habilita el del tipo elegido (RF6) -->
+    <VBox fx:id="boxCamara" spacing="8" styleClass="seccion">
+        <Label text="Datos de la camara" styleClass="seccion-titulo"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Resolucion"/>
+            <ComboBox fx:id="cmbResolucion"/>
+            <CheckBox fx:id="chkLenteKit" text="Incluye kit de lentes"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxMicrofono" spacing="8" styleClass="seccion">
+        <Label text="Datos del microfono" styleClass="seccion-titulo"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Patron polar"/>
+            <ComboBox fx:id="cmbPatron"/>
+            <Label text="Conexion"/>
+            <ComboBox fx:id="cmbConexion"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxPanel" spacing="8" styleClass="seccion">
+        <Label text="Datos del panel de iluminacion" styleClass="seccion-titulo"/>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Potencia (20-600 W)"/>
+            <TextField fx:id="txtPotencia" prefWidth="90"/>
+            <Label text="Temperatura"/>
+            <ComboBox fx:id="cmbTemperatura"/>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="lblError" wrapText="true" styleClass="error"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" defaultButton="true"
+                styleClass="btn-primario"/>
+    </HBox>
+</VBox>
